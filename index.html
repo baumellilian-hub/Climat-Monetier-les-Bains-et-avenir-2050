@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        
+        <title> Le climat du Monêtier-les-Bains et son avenir pour 2050</title>
+        
+        <link rel="stylesheet" href="style.css"> 
+        
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+        
+        <script src="avalanche.js"></script>
+        <script src="avalanche2.js"></script>
+        <script src="chute_blocs.js"></script> 
+        <script src="chute_blocs2.js"></script>
+        <script src="glissement.js"></script>
+        <script src="glissement2.js"></script>
+        <script src="inondation.js"></script>
+        <script src="inondation2.js"></script>
+        <script src="multiple.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    </head>
+    <body>
+    
+
+    <header> 
+        <div class="logo-monetier">
+            <a href="https://www.monetier.com/" target="_blank" class="rond"></a>
+            <a href="https://www.monetier.com/" target="_blank" class="lien-logo"><img src='logo_monetier.svg' alt="logo_monetier" class="logo_monetier"></a> 
+        </div>
+        <h1> Le climat du Monêtier-les-Bains et son avenir pour 2050</h1>
+        <a href="https://iut.univ-amu.fr/fr/formations/licences-professionnelles-desu/lp-cartographie-topographie-systemes-information-geographique" target="_blank"><img src="logo_IUT_blanc_RVB.png" alt="logo_iut" class="logo_iut"></a> 
+    </header>
+
+
+    <section class="commune-description-container">
+        <div class="bloc-image">
+            <img src="monetier.jpg" class="img1"> 
+            <figcaption class="credits">Photo prise par le Parc National des Ecrins</figcaption>
+        </div>
+        
+        <div class="bloc-texte-description">
+            <p><span class="section-title">La commune du Monêtier-les-Bains</span>
+            <br>Monêtier-les-Bains est un village située dans la communauté de commune du Briançonnais dans les Hautes-Alpes à 1488 mètres d'altitude (altitude de la mairie). Cette commune a un rôle économique et dynamique important pour la communauté de commune mais aussi pour le département car elle est une composante de la station de ski de Serre Chevalier. Chaque année elle a accueille de nombreux touristes été comme hiver de part son emplacement dans les Alpes et le massif des Ecrins ainsi que son intégration dans le domaine de Serre Chevalier. Les touristes y viennent pour profiter en été des paysages des Alpes du Sud ainsi que de son climat montagnard qui est beaucoup plus frais que dans le reste de la France en cette saison. En hiver les touristes y viennent pour profiter de la neige abondante à cette altitude et de toutes les activités qui l'entoure. Une des particularités de la commune est qu'elle abrite en sous-sol une ressource en eau chaude naturelle qu'elle capitalise avec les grands bains et qui attire ici aussi un grand nombre de touristes. Le grand point qui attire en majorité les touristes dans la commune et dans aussi cette région est donc le climat frais. Mais avec le réchauffement climatique de la planète, est-ce que Monêtier-les-Bains sera aussi touché par une augmentation des températures été comme hiver d'ici 2050 ?
+            </p>
+            <div class="line1"></div> 
+        </div>
+        <div class="square1"></div>
+    </section>
+
+
+    <section class="climat-container">
+        <div class="climat-info-wrapper">
+            <div class="bloc-texte-meteo"></div>
+                <p><span class="section-title">Le climat actuel du Monêtier-les-Bains</span>
+                    <br>Le climat de Monêtier-les-Bains actuellement est froid ainsi que tempéré. Cette commune se caractérise comparé aux autres en France par de fortes précipitations même durant les mois les plus secs. Entre 1991 et 2020 la moyenne de précipitation chaque année est d'environ 860 mm. Dans cette même tranche d'année c'est au mois de février qu'on a le moins de pluie (50 mm en moyenne), mais en moyenne c'est en été qu'on a le moins de pluie dans l'année (voir fig.1) et c’est au mois de novembre qu'on en a le plus (106 mm en moyenne). En température la moyenne annuelle entre 1991 et 2020 est de 6,7°C. C'est en juillet qu'on retrouve les température les plus élevées (16°C en moyenne) et c'est en janvier qu'on a les plus faibles (-2,6°C en moyenne).
+                </p>
+                <div class="line2"></div>
+        
+            <div class="meteo-titre">Météo en temps réel du Monêtier-les-Bains</div>
+            <div class="weather-card">
+                <div class="location">Le Monêtier-les-Bains</div>
+                <div class="temp-big"><span id="temp-now">--</span>°C</div>
+                <div class="classConditions">Conditions actuelles </div>
+                <div class="source">Source : <a href="https://open-meteo.com/" class="source-link">Open-Meteo</a></div>
+            </div>
+        </div>
+        <div class="graphique1">
+            <section class="chart-section" aria-label="Climat par saison">
+                <div class="chart-title">Pluviometrie et température en moyenne par saison entre 1991 et 2020
+                    <br> <a href="https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_05079001.pdf" target="_blank" class="source-link">Source : Météo France</a>
+                </div>
+                <canvas id="climatChart" width="700" height="380"></canvas>
+                <figure class="graph-container">
+                    <figcaption class="fig1">fig.1</figcaption>
+                </figure>
+            </section>
+        </div>
+    </section>
+
+    <script> // météo en temps réel du Monêtier-les-Bains
+        const lat = 44.976373;
+        const lon = 6.507931;
+        const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+        fetch(apiUrl)
+        .then(response => response.json())
+        .then(data => {
+            const tempActuelle = data.current_weather.temperature;
+            document.getElementById('temp-now').innerText = tempActuelle; 
+            const tempSimulee = (tempActuelle + 2.7).toFixed(1); 
+            document.getElementById('temp-future').innerText = tempSimulee;
+        })
+        .catch(error => {
+            console.error("Erreur récupération météo : ", error);
+            document.getElementById('temp-now').innerText = "Erreur";
+        });
+    </script>
+
+    <script> //graphique 1 : pluviométrie et température en moyenne par saison entre 1991 et 2020
+        (function() {
+            var chartCanvas = document.getElementById('climatChart');
+            if (chartCanvas && window.Chart) {
+                new Chart(chartCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Hiver', 'Printemps', 'Ete', 'Automne'],
+                        datasets: [
+                            {
+                                label: 'Temperature',
+                                data: [-1.9, 6, 15.2, 7.3],
+                                type: 'line',
+                                borderColor: 'rgba(245, 73, 39, 1)',
+                                backgroundColor: 'rgba(245, 73, 39, 0.2)',
+                                pointBackgroundColor: 'rgba(245, 73, 39, 1)',
+                                pointBorderColor: '#ffffff',
+                                tension: 0.3,
+                                yAxisID: 'yTemp'
+                            },
+
+                            {
+                                label: 'Pluviometrie',
+                                data: [205.4, 191, 179.3, 285],
+                                backgroundColor: 'rgba(25, 25, 112, 0.75)'  ,
+                                borderColor: '#191970',
+                                borderWidth: 1,
+                                yAxisID: 'yRain'
+                            }
+                        
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: { position: 'top' }
+                        },
+                        scales: {
+                            yRain: {
+                                beginAtZero: true,
+                                suggestedMin: -5,
+                                title: { display: true, text: 'Pluviometrie (mm)' }
+                            },
+                            yTemp: {
+                                position: 'right',
+                                beginAtZero: false,
+                                suggestedMin: -5,
+                                title: { display: true, text: 'Temperature (°C)' },
+                                grid: { drawOnChartArea: false }
+                            }
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+
+
+    <section class="risques-container">
+        <div class="map-wrapper">
+            <div id="map" class="bordered-frame"></div>
+            <div class="bera-container">
+                <div class="avalanche-title">Risque avalanche
+                    <br>en temps réel
+                </div>
+                <div class="arrow-right">→</div>
+                <a href="https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche" target="_blank" class="btn-bera">
+                    Consulter le bulletin complet (BERA)
+                    <br>Massif : Pelvoux / Écrins
+                </a>
+            </div>
+        </div>
+        
+        <div class="bloc-texte-bera">
+            <p><span class="section-title">Les différents risques résultant du climat actuel</span>
+                <br>Le climat actuel de Monêtier-les-Bains n'est pas innocent. Celui-ci est un agent de différents risques naturels qui pèsent sur la commune. En tout premier lieu on retrouve le risque d'inondation : dû aux fortes pluies qui s'abattent sur la commune au mois de novembre, les multiples cours d'eau qui sont présents sur ce territoire peuvent déborder et donc sortir de leur lit. Cela déclenche une inondation par débordement sur les terres alentours. D’autant plus que la commune dénombre une vingtaine de cours d'eau, ce qui rend le risque d'inondation d'autant plus important à prendre en compte et c'est le premier risque qui touche la commune en surface (voir carte interactive).
+                <br>Dans un second temps on a le risque de glissement de terrain : cela correspond à un déplacement d'une masse de terrain sur une pente. Ils sont de même provoqués par de fortes pluies ou par la fonte des neiges, qui sont très présentes à Monêtier-les-Bains. Le risque de glissement de terrain est le deuxième risque le plus important en termes de surface même s'il ne concerne que les terrains en pente.
+                <br>En troisième il y a le risque de chute de blocs : ici aussi ces derniers sont causés par les inondations ainsi que par l'alternance de gel et de dégel qui est fréquent à l'altitude où se trouve la commune.
+                <br>Et en dernier le risque d'avalanche : « Une avalanche correspond à un déplacement rapide d'une masse de neige sur une pente, provoqué par une rupture du manteau neigeux ». Bien que ce risque ne soit présent qu'une seule partie de l'année, il n'est pas à négliger. Un des facteurs climatiques provoquant des avalanches est la chute de neige. Lorsqu'il neige abondamment comme cela arrive au mois de janvier à Monêtier-les-Bains (voir précipitations fig.1), cette nouvelle neige arrivée récemment déstabilise le manteau neigeux déjà existant.
+            </p>
+            <div class="line3"></div> 
+        </div>
+        <div class="square2"></div>
+    </section>
+
+
+    <script>
+    // 1. Initialisation de la carte 
+    var map = L.map('map').setView([44.976272 , 6.507148], 13);
+
+    // Echelle
+    L.control.scale().addTo(map);
+
+    // Panes dédiés par risque (z-index spécifiques)
+    var panesRisques = {
+        avalanche: { name: 'avalanchePane', zIndex: 440 },
+        chute_blocs: { name: 'chuteBlocPane', zIndex: 420 },
+        glissement: { name: 'glissementPane', zIndex: 430 },
+        inondation: { name: 'inondationPane', zIndex: 410 },
+        multiple: { name: 'multiplePane', zIndex: 450 }
+    };
+
+    Object.keys(panesRisques).forEach(function(key) {
+        var paneInfo = panesRisques[key];
+        map.createPane(paneInfo.name);
+        map.getPane(paneInfo.name).style.zIndex = paneInfo.zIndex;
+    });
+
+
+    var legende = L.control({position: 'topright'}); 
+
+    legende.onAdd = function (map) {
+         var div = L.DomUtil.create('div', 'map-overlay-2 is-collapsed');
+        div.id = 'legendBox';
+        div.innerHTML = `
+            <fieldset style="border:none; margin:0; padding:0;">
+                <div class="legend-header">
+                    <legend style="font-size: 1.3em; font-weight: bold; margin-bottom:5px;">Légende</legend>
+                    <button type="button" id="legendToggle" class="legend-toggle" onclick="toggleLegend()">Afficher</button>
+                </div>
+                <div id="legendContent" class="legend-content is-collapsed">
+                    <div style="margin-top: 5px;">
+                        <label style="font-weight: bold; font-size: 1.1em;">Risques Naturels</label>
+                    </div>
+                
+                <div style="margin-left: 5px; font-size: 0.9em;">
+                    <input type="checkbox" id="avalancheCB" onchange="toggleRiskLayer('avalanche')" />
+                    <label for="avalancheCB"><span style="color: #7cc5e3; font-weight: bold;">▲</span> Avalanche</label>
+                </div>
+
+                <div style="margin-left: 5px; font-size: 0.9em;">
+                    <input type="checkbox" id="chute_blocsCB" onchange="toggleRiskLayer('chute_blocs')" />
+                    <label for="chute_blocsCB"><span style="color: #AB9E37; font-weight: bold;">●</span> Chute de blocs</label>
+                </div>
+
+                <div style="margin-left: 5px; font-size: 0.9em;">
+                    <input type="checkbox" id="glissementCB" onchange="toggleRiskLayer('glissement')" />
+                    <label for="glissementCB"><span style="color: #aa702d; font-weight: bold;">▼</span> Glissement de terrain</label>
+                </div>
+
+                <div style="margin-left: 5px; font-size: 0.9em;">
+                    <input type="checkbox" id="inondationCB" onchange="toggleRiskLayer('inondation')" />
+                    <label for="inondationCB"><span style="color: #00516f; font-weight: bold;">~</span> Inondation</label>
+                </div>
+                <div style="margin-left: 5px; font-size: 0.9em;">
+                    <input type="checkbox" id="multipleCB" onchange="toggleRiskLayer('multiple')" />
+                    <label for="multipleCB"><span style="color: #F54927; font-weight: bold;">✖</span> Risque multiple</label>
+                </div>
+                <div>
+                    <select id="basemapSelect" onchange="switchBasemap(this.value)">
+                        <option value="osm">OpenStreetMap</option>
+                        <option value="topo">OpenTopoMap</option>
+                        <option value="satellite">Satellite</option>    
+                    </select>
+                </div>
+                    <h13> ⚠️Attention : Cette carte des risques ne comprend pas 
+                        <br>
+                        l'entièreté de la commune. 
+                        <br>
+                        <a href="https://www.hautes-alpes.gouv.fr/Actions-de-l-Etat/Environnement-bruit-risques-naturels-et-technologiques/Risques-naturels-et-technologiques/Informations-Acquereur-Locataire-IAL-old/Monetier-les-Bains" target ="_blank" class="alerte">
+                            Référez-vous au PPRN officiel pour plus d'informations.</a>
+                    </h13>
+                </div>
+            </fieldset>
+        `;
+        
+        // Empêche de cliquer sur la carte à travers la légende
+        L.DomEvent.disableClickPropagation(div);
+        return div;
+    };
+
+    
+    legende.addTo(map);
+
+    function toggleLegend() {
+        var content = document.getElementById('legendContent');
+        var btn = document.getElementById('legendToggle');
+        var box = document.getElementById('legendBox');
+        if (!content || !btn) return;
+        var isHidden = content.classList.toggle('is-collapsed');
+        if (box) box.classList.toggle('is-collapsed', isHidden);
+        btn.textContent = isHidden ? 'Afficher' : 'Masquer';
+    }
+
+
+
+    var couchesRisques = {}; 
+    var datasets = [];
+    // Vérification de l'existence des variables avant ajout
+    if (typeof avalanche !== 'undefined') datasets.push(avalanche);
+    if (typeof avalanche2 !== 'undefined') datasets.push(avalanche2);
+    if (typeof chute_blocs !== 'undefined') datasets.push(chute_blocs);
+    if (typeof chute_blocs2 !== 'undefined') datasets.push(chute_blocs2);
+    if (typeof glissement !== 'undefined') datasets.push(glissement);
+    if (typeof glissement2 !== 'undefined') datasets.push(glissement2);
+    if (typeof inondation !== 'undefined') datasets.push(inondation);
+    if (typeof inondation2 !== 'undefined') datasets.push(inondation2);
+    if (typeof multiple !== 'undefined') datasets.push(multiple);
+
+    if (datasets.length > 0) {
+        
+        // Clés utilisées par les checkboxes
+        var typesRisquesDonnees = ['avalanche', 'chute_blocs', 'glissement', 'inondation', 'multiple'];
+
+        function normaliserType(val) {
+            return (val || '').toLowerCase().trim().replace(/\s+/g, '_');
+        }
+
+        typesRisquesDonnees.forEach(function(key) {
+            var group = L.layerGroup();
+
+            var couche = L.geoJSON(datasets, {
+                pane: panesRisques[key].name,
+                style: styleRisque,
+                filter: function(feature) {
+                    var val = feature.properties.risque || feature.properties.risque2;
+                    if (!val) return false;
+                    return normaliserType(val) === key;
+                }
+            });
+
+            couche.addTo(group);
+            couchesRisques[key] = group;
+        });
+
+    } else {
+        console.error("Aucun dataset chargé. Vérifiez vos fichiers .js");
+    }
+
+    // Fonction Interrupteur
+    function toggleRiskLayer(type) {
+        var checkbox = document.getElementById(type + 'CB'); 
+        var couche = couchesRisques[type];
+        if (couche && checkbox) {
+            checkbox.checked ? map.addLayer(couche) : map.removeLayer(couche);
+        }
+    }
+
+
+    function setCheckboxIfExists(id, state) {
+        var cb = document.getElementById(id);
+        if (cb) cb.checked = state;
+    }
+
+    function resetMap() {
+        // Réinitialiser les checkboxes
+        setCheckboxIfExists('avalancheCB', false);   
+        setCheckboxIfExists('chute_blocsCB', false);
+        setCheckboxIfExists('glissementCB', false);
+        setCheckboxIfExists('inondationCB', true);
+        setCheckboxIfExists('multipleCB', false);
+
+        // Afficher la couche inondation par défaut
+        toggleRiskLayer('inondation');
+    }
+        
+    // Appeler la fonction au chargement
+    window.addEventListener('load', resetMap);
+
+    var osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+    });
+    
+    var osmtopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        maxZoom: 17,
+        attribution: 'Map data: &copy; OpenStreetMap | Style: OpenTopoMap'
+    });
+    
+    var satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: '&copy; Esri'
+    });
+    
+   
+    osmLayer.addTo(map);
+
+    function switchBasemap(basemap) {
+        map.removeLayer(osmLayer);
+        map.removeLayer(osmtopo);
+        map.removeLayer(satelliteLayer);
+
+        if (basemap === 'satellite') {
+            map.addLayer(satelliteLayer);
+        } else if (basemap === 'topo') {
+            map.addLayer(osmtopo);
+        } else {
+            map.addLayer(osmLayer);
+        }
+    }
+
+    // Style unique pour tous les risques
+    function styleRisque(feature) { 
+        var couleur = '#FFFFFF';
+        var typeRisque = feature.properties.risque || feature.properties.risque2;
+        
+        switch (typeRisque) { 
+            case 'glissement' : couleur = '#aa702d'; break; 
+            case 'chute_blocs' : couleur = '#AB9E37'; break; 
+            case 'inondation' : couleur = '#00516f'; break; 
+            case 'multiple' : couleur = '#F54927'; break; 
+            case 'avalanche' : couleur = '#7cc5e3'; break; 
+        }
+        return {
+            fillColor: couleur,
+            weight: 1,
+            opacity: 1,
+            color: 'black',
+            fillOpacity: 1
+        };
+    }
+
+
+</script>
+
+    <section class="projection-container">
+        <div class="avenir-climat-wrapper">
+            <div class="bloc-texte-meteo2050">
+                <p><span class="section-title">L'avenir du climat de Monetier-les-Bains (prévison pour 2050)</span>
+                    <br>À l'horizon 2050, la commune du Monêtier-les-Bains devra s'adapter à une évolution climatique significative dans le cadre d'un réchauffement national qui est projeté à +2,7°C. Les données prévoient une hausse généralisée des températures moyennes, particulièrement marquée en été où elle pourrait atteindre une valeur médiane de 17,9°C contre 15,2°C dans la période 1991-2020 (voir fig.2). Cette tendance s'accompagne d'une réduction du nombre de jours de gel, passant de 190 (période 1976-2005) à environ 161 jours par an d'ici 2050.
+                    <br>Concernant les précipitations, alors que les cumuls annuels pourraient augmenter légèrement en hiver, le nombre de jours de pluie tend à diminuer, augmentant ainsi le risque de sécheresse des sols notamment pour les estives. Un enjeu majeur pour la station concerne l'enneigement à basse altitude (environ 1 500 m), le nombre de jours avec plus de 50 cm de neige au sol devrait chuter de 45 (période 1976-2005) à seulement 27 jours en valeur médiane d'ici 2050, impactant directement les activités de sports d'hiver.
+                    <br>Enfin, la commune reste vulnérable aux risques naturels, notamment les inondations par ruissellement lors de précipitations intenses et les glissements de terrain, dont le risque est accentué par des périodes de sécheresse plus fréquentes qui rendent le sol plus imperméable. Surtout que le nombre de jours avec fortes précipitations (plus de 20 mm en une journée) devrait augmenter, passant de 4 jours par an (période 1976-2005) à environ 6 jours d'ici 2050 (voir fig.3). Cela augmenterait le risque d'inondation par ruissellement et de glissement de terrain. 
+                </p>
+                <div class="line4"></div>
+                <div class="meteo-titre-2050">Projection climat 2050 du Monêtier-les-Bains</div>
+                <div class="weather-card-future">
+                    <div class="location">Le Monêtier-les-Bains</div>
+                    <div class="scenario-label">Scénario +2.7°C</div>
+                    <div class="temp-big"><span id="temp-future">--</span>°C</div>
+                    <div class="classProjection">Projection climat 2050</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="graphique2-3">
+            <section class="chart-section2" aria-label="comparaison">
+                <div class="chart-title2">Comparaison entre les températures en moyenne par saison 
+                    <br> durant la période 1991-2020 et les prévisions pour 2050
+                </div>
+                <canvas id="climatChart2" width="700" height="380"></canvas>
+            </section>
+            <figure class="graph-container2">
+                <figcaption class="fig2">fig.2</figcaption>
+            </figure>
+            <section class="chart-section3" aria-label="précipitations">
+                <div class="chart-title3">Comparaison des jours avec fortes précipitations en moyenne par saison 
+                    <br> durant la période 1976-2005 et les prévisions pour 2050
+                </div>
+                <canvas id="climatChart3" width="700" height="380"></canvas>
+            </section>
+            <figure class="graph-container3">
+                <figcaption class="fig3">fig.3</figcaption>
+            </figure>
+        </div>
+    </section>
+
+
+<script>
+      
+    (function() {
+        var chartCanvas = document.getElementById('climatChart2');
+        if (chartCanvas && window.Chart) {
+            new Chart(chartCanvas, {
+                type: 'bar',
+                data: {
+                    labels: ['Hiver', 'Printemps', 'Ete', 'Automne'],
+                    datasets: [
+                        {
+                            label: 'Moyenne des températures (période 1991-2020)',
+                            data:  [-1.9, 6, 15.2, 7.3],
+                            type: 'line',
+                            borderColor: 'rgba(25, 25, 112, 1)',
+                            backgroundColor: 'rgba(25, 25, 112, 0.2)',
+                            pointBackgroundColor: 'rgba(25, 25, 112, 1)',
+                            pointBorderColor: '#ffffff',
+                            tension: 0.3,
+                            yAxisID: 'yTemp'
+                        },
+
+                        {
+                            label: 'Moyenne des températures pour 2050',
+                            data: [0.8, 8.7, 17.9, 10],
+                            type: 'line',
+                            borderColor: 'rgba(245, 73, 39, 1)',
+                            backgroundColor: 'rgba(245, 73, 39, 0.2)',
+                            pointBackgroundColor: 'rgba(245, 73, 39, 1)',
+                            pointBorderColor: '#ffffff',
+                            tension: 0.3,
+                            yAxisID: 'yTemp'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' }
+                    },
+                    scales: {
+                        yTemp: {
+                            position: 'left',
+                            beginAtZero: false,
+                            suggestedMin: -5,
+                            title: { display: true, text: 'Temperature (°C)' },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+        }
+    })();
+</script>
+
+
+
+<script>
+    (function() {
+        var chartCanvas = document.getElementById('climatChart3');
+        if (chartCanvas && window.Chart) {
+            new Chart(chartCanvas, {
+                type: 'bar',
+                data: {
+                    labels: ['Hiver', 'Printemps', 'Ete', 'Automne'],
+                    datasets: [
+                        {
+                            label: 'Moyenne des jours avec fortes précipitations 1976-2005',
+                            data:  [4, 3, 2, 6],
+                            type: 'line',
+                            borderColor: 'rgba(25, 25, 112, 1)',
+                            backgroundColor: 'rgba(25, 25, 112, 0.2)',
+                            pointBackgroundColor: 'rgba(25, 25, 112, 1)',
+                            pointBorderColor: '#ffffff',
+                            tension: 0.3,
+                            yAxisID: 'yTemp'
+                        },
+
+                        {
+                            label: 'Nombre des jours avec fortes précipitations pour 2050 (valeur haute)',
+                            data: [6, 5, 4, 7],
+                            type: 'line',
+                            borderColor: '#c216c2',
+                            backgroundColor: 'rgba(194, 22, 194, 0.2)',
+                            pointBackgroundColor: 'rgba(194, 22, 194, 1)',
+                            pointBorderColor: '#ffffff',
+                            tension: 0.3,
+                            yAxisID: 'yTemp'
+                        },
+
+                        {
+                            label: 'Nombre des jours avec fortes précipitations pour 2050 (valeur médiane)',
+                            data: [5, 3, 3, 6],
+                            type: 'line',
+                            borderColor: 'rgba(245, 73, 39, 1)',
+                            backgroundColor: 'rgba(245, 73, 39, 0.2)',
+                            pointBackgroundColor: 'rgba(245, 73, 39, 1)',
+                            pointBorderColor: '#ffffff',
+                            tension: 0.3,
+                            yAxisID: 'yTemp'
+                        },
+
+                        {
+                            label: 'Nombre des jours avec fortes précipitations pour 2050 (valeur basse)',
+                            data: [4, 3, 1, 5],
+                            type: 'line',
+                            borderColor: 'rgba(15, 117, 56, 1)',
+                            backgroundColor: 'rgba(15, 117, 56, 0.2)',
+                            pointBackgroundColor: 'rgba(15, 117, 56, 1)',
+                            pointBorderColor: '#ffffff',
+                            tension: 0.3,
+                            yAxisID: 'yTemp'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' }
+                    },
+                    scales: {
+                        yTemp: {
+                            position: 'left',
+                            beginAtZero: false,
+                            suggestedMin: 0,
+                            title: { display: true, text: 'Jours' },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+        }
+    })();
+</script>
+
+
+    <div class="footer-container">
+        <a href="https://www.linkedin.com/in/lilian-baumel-510502343/" target="_blank"><img src="linkedin.png" alt="lk1" class="lk1"/></a>
+        <a href="https://www.linkedin.com/in/gauthier-conilh-870334281/" target="_blank"><img src="linkedin.png" alt="lk2" class="lk2"/></a>
+        <footer>
+            <a >Baumel Lilian, Gauthier Conilh</a>
+        </footer>
+        <h05>Sources :</h05>
+        <div class="sources-grid">
+            <div class="sources-column">
+                <a href="https://www.monetier.com/" class="sources">Monêtier-les-Bains</a>
+                <a href="https://www.serrechevalier-pass.com/fr/domaine" class="sources">Serre Chevalier Vallée</a>
+                <a href="https://www.geoportail.gouv.fr/" class="sources">Géoportail</a>
+            </div>
+            <div class="sources-column">
+                <a href="https://object.files.data.gouv.fr/meteofrance/data/synchro_ftp/REF_STATION/FICHECLIM_05079001.pdf" class="sources">Météo France</a>
+                <a href="https://fr.climate-data.org/europe/france/provence-alpes-cote-d-azur/le-monetier-les-bains-294303/" class="sources">Climate Data</a>
+                <a href="https://meteofrance.com/climadiag-commune" class="sources">Climadiag</a>
+                <a href="https://open-meteo.com/" class="sources">Open-Meteo</a>
+            </div>
+            <div class="sources-column">
+                <a href="https://www.hautes-alpes.gouv.fr/Actions-de-l-Etat/Environnement-bruit-risques-naturels-et-technologiques/Risques-naturels-et-technologiques/Informations-Acquereur-Locataire-IAL-old/Monetier-les-Bains" class="sources">Préfectures des Hautes Alpes</a>
+                <a href="https://www.ecologie.gouv.fr/dossiers/comprendre-risques-naturels-sen-proteger/savoir-pluies-intenses-inondations-france" class="sources">Risques d'inondation</a>
+                <a href="https://www.croixrouge.ca/nos-champs-d-action/urgences-et-catastrophes-au-canada/types-d-urgence/glissement-de-terrain/glissement-de-terrain-informations-et-faits#:~:text=Les%20glissements%20de%20terrain%20se,par%20la%20fonte%20des%20neiges." class="sources">Risque de glissement de terrain</a>
+                <a href="https://www.nouvelle-aquitaine.developpement-durable.gouv.fr/les-eboulements-et-chutes-de-blocs-a308.html#:~:text=Ils%20sont%20d%C3%A9clench%C3%A9s%20par%20des,le%20terrassement%2C%20le%20d%C3%A9boisement%2C%E2%80%A" class="sources">Risque de chutes de blocs</a>
+                <a href="https://www.ecologie.gouv.fr/sites/default/files/publications/DPPR_Avalanches_V3.pdf" class="sources">Risque d'avalanche</a>
+                <a href="https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche" class="sources">BERA</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
